@@ -1,8 +1,0 @@
-﻿station_id,station_name,station_type,county,township,station_role,purpose,gap_note
-466920,臺北,cwb,臺北市,中正區,market,臺北一、二批發市場的市場天氣（到貨、交易）,
-C0U720,南山,auto,宜蘭縣,大同鄉,production,高海拔甘藍、結球白菜產區（約 1260 m）,
-C0I480,梅峰,auto,南投縣,仁愛鄉,production,高山甘藍產區（約 2165 m）,
-C0K390,土庫,auto,雲林縣,土庫鎮,production,平地甘藍、結球白菜、蔥產區,
-C0G720,溪州,auto,彰化縣,溪州鄉,production,結球白菜產區,
-C0G800,埔鹽,auto,彰化縣,埔鹽鄉,production,花椰菜、蔥產區,"缺口：蔥第 1 名產區彰化芳苑（113 年 14,260,050 kg）不另設測站，由鄰近的埔鹽（第 2 名）代表；農情「蔥」含各類蔥，沒有單獨的青蔥統計"
-A2K570,古坑(花卉中心),agr,雲林縣,古坑鄉,production,柳橙產區,
