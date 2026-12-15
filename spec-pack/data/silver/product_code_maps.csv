@@ -1,0 +1,69 @@
+﻿map_id,product_id,code_system,external_code,code_name,origin,series_role,in_domestic_total,is_benchmark,valid_from,valid_to,mapping_status,decision_note
+1,CABBAGE,MOA_MARKET,LA1,甘藍-初秋,domestic,domestic_member,true,true,,,approved,2026-12-15 使用者決定：整組合計；LA1 代表規格參考線
+2,CABBAGE,MOA_MARKET,LA2,甘藍-改良種,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+3,CABBAGE,MOA_MARKET,LA3,甘藍-甜甘藍,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+4,CABBAGE,MOA_MARKET,LA7,甘藍-改良尖,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+5,CABBAGE,MOA_MARKET,LA0,甘藍-其他,domestic,separate,false,false,,,approved,2026-12-15 使用者決定：另列一欄，不併入國產合計
+6,CABBAGE,MOA_MARKET,LA4,甘藍-紫色,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+7,CABBAGE,MOA_MARKET,LA5,甘藍-甘藍心,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+8,CABBAGE,MOA_MARKET,LA6,甘藍-甘藍芽,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+9,CABBAGE,MOA_MARKET,LA9,甘藍-進口,import,import_line,false,false,,,approved,2026-12-15 使用者決定：另列進口線
+10,CABBAGE,MOA_MARKET,LA90,甘藍-進口 其他,import,import_line,false,false,,,approved,2026-12-15 使用者決定：LA90–LA97 另列進口線
+11,CABBAGE,MOA_MARKET,LA91,甘藍-進口 初秋,import,import_line,false,false,,,approved,同上
+12,CABBAGE,MOA_MARKET,LA92,甘藍-進口 改良種,import,import_line,false,false,,,approved,同上
+13,CABBAGE,MOA_MARKET,LA93,甘藍-進口 甜甘藍,import,import_line,false,false,,,approved,同上
+14,CABBAGE,MOA_MARKET,LA94,甘藍-進口 紫色,import,import_line,false,false,,,approved,同上
+15,CABBAGE,MOA_MARKET,LA95,,import,import_line,false,false,,,approved,同上（臺北 113–115 年查無資料）
+16,CABBAGE,MOA_MARKET,LA96,甘藍-進口 甘藍芽,import,import_line,false,false,,,approved,同上
+17,CABBAGE,MOA_MARKET,LA97,甘藍-進口 改良尖,import,import_line,false,false,,,approved,同上
+18,CHN_CABBAGE,MOA_MARKET,LC1,包心白-包白,domestic,domestic_member,true,true,,,approved,2026-12-15 使用者決定納入國產合計；LC1 代表規格參考線（量最大）
+19,CHN_CABBAGE,MOA_MARKET,LC3,包心白-包頭蓮,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定納入國產合計
+20,CHN_CABBAGE,MOA_MARKET,LC0,包心白-其他,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+21,CHN_CABBAGE,MOA_MARKET,LC2,包心白-成功白,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+22,CHN_CABBAGE,MOA_MARKET,LC5,包心白-天津白,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+23,CHN_CABBAGE,MOA_MARKET,LC6,包心白-冬白芽,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+24,CHN_CABBAGE,MOA_MARKET,LC9,包心白-進口,import,import_line,false,false,,,approved,2026-12-15 使用者決定：另列進口線
+25,CHN_CABBAGE,MOA_MARKET,LC90,包心白菜-進口 其他,import,import_line,false,false,,,approved,同上
+26,CHN_CABBAGE,MOA_MARKET,LC93,包心白菜-進口 包頭蓮,import,import_line,false,false,,,approved,同上
+27,CAULIFLOWER,MOA_MARKET,FB11,花椰菜-青梗（舊代碼）,domestic,domestic_member,true,false,,2024-05-14,approved,白花椰菜；臺北兩市場最後使用日 2024-05-14
+28,CAULIFLOWER,MOA_MARKET,FB1,花椰菜-青梗,domestic,domestic_member,true,false,2024-05-15,,approved,白花椰菜；2024-05-15 起取代 FB11
+29,CAULIFLOWER,MOA_MARKET,FB2,,domestic,domestic_member,true,false,,,approved,白花椰菜（臺北 113–115 年查無資料）
+30,CAULIFLOWER,MOA_MARKET,FB0,花椰菜-其他,domestic,excluded,false,false,,,approved,DEC01 草案建議排除；2026-12-15 使用者決定花椰菜＝FB1+FB2（含 FB11），不含 FB0（不抓）
+31,SCALLION,MOA_MARKET,SE6,青蔥-粉蔥,domestic,domestic_member,true,true,,,approved,2026-12-15 使用者決定：聚合群；SE6 代表規格參考線
+32,SCALLION,MOA_MARKET,SE1,青蔥-日蔥,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+33,SCALLION,MOA_MARKET,SE2,青蔥-北蔥,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+34,SCALLION,MOA_MARKET,SE3,青蔥-大蔥,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+35,SCALLION,MOA_MARKET,SE4,青蔥-珠蔥,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+36,SCALLION,MOA_MARKET,SE5,青蔥-紅蔥頭,domestic,excluded,false,false,,,approved,2026-12-15 使用者決定排除（不抓）
+37,ORANGE,MOA_MARKET,E1,甜橙-柳橙,domestic,domestic_member,true,true,,,approved,2026-12-15 使用者決定：代表規格
+38,ORANGE,MOA_MARKET,E0,甜橙-其他,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+39,ORANGE,MOA_MARKET,E2,甜橙-晚崙西亞,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+40,ORANGE,MOA_MARKET,E3,甜橙-紅肉柳橙,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+41,ORANGE,MOA_MARKET,E9,甜橙-進口,import,import_line,false,false,,,approved,2026-12-15 使用者決定：另列進口線
+42,APPLE,MOA_MARKET,X0,蘋果-其他,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+43,APPLE,MOA_MARKET,X1,蘋果-五爪,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+44,APPLE,MOA_MARKET,X2,蘋果-秋香,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+45,APPLE,MOA_MARKET,X3,蘋果-惠,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定
+46,APPLE,MOA_MARKET,X4,,domestic,domestic_member,true,false,,,approved,2026-12-15 使用者決定（臺北 113–115 年查無資料）
+47,APPLE,MOA_MARKET,X09,蘋果-其他進口,import,import_line,false,false,,,approved,2026-12-15 使用者決定：進口線
+48,APPLE,MOA_MARKET,X19,蘋果-五爪進口,import,import_line,false,false,,,approved,同上
+49,APPLE,MOA_MARKET,X29,蘋果-秋香進口,import,import_line,false,false,,,approved,同上
+50,APPLE,MOA_MARKET,X39,蘋果-惠進口,import,import_line,false,false,,,approved,同上
+51,APPLE,MOA_MARKET,X49,蘋果-金冠進口,import,import_line,false,false,,,approved,同上
+52,APPLE,MOA_MARKET,X59,蘋果-紅玉進口,import,import_line,false,false,,,approved,同上
+53,APPLE,MOA_MARKET,X69,蘋果-富士進口,import,import_line,false,false,,,approved,同上
+54,CHERRY,MOA_MARKET,839,櫻桃-進口,import,import_line,false,false,,,approved,2026-12-15 使用者決定：櫻桃只有進口
+55,SCALLION,CCC,07039000001,韮蔥及其他蔥屬蔬菜，生鮮或冷藏,import,trade_member,false,false,,,approved,號列含其他蔥屬，非只有青蔥
+56,CAULIFLOWER,CCC,07041000007,花椰菜及青花菜，生鮮或冷藏,import,trade_member,false,false,,,approved,花椰菜與青花菜同號列，無法拆開
+57,CHN_CABBAGE,CCC,07049010008,白菜，生鮮或冷藏,import,trade_member,false,false,,,approved,英文 Chinese cabbage or Pak Choi
+58,CABBAGE,CCC,07049090902,其他球莖甘藍、無頭甘藍及類似可供食用蕓苔屬蔬菜，生鮮或冷藏,import,trade_member,false,false,,,approved,2026-12-15 使用者決定照樣清洗入庫；甘藍不做貿易分析；號列含其他蕓苔屬（推論歸屬）
+59,ORANGE,CCC,08051020001,鮮橙（3/1–9/30 進口）,import,trade_member,false,false,,,approved,2026-12-15 使用者決定柳橙做貿易分析
+60,ORANGE,CCC,08051091005,其他鮮橙,import,trade_member,false,false,,,approved,同上
+61,ORANGE,CCC,08051030009,乾橙（3/1–9/30 進口）,import,excluded,false,false,,,approved,2026-12-15 使用者決定排除乾橙（不下載）
+62,ORANGE,CCC,08051092004,其他乾橙,import,excluded,false,false,,,approved,2026-12-15 使用者決定排除乾橙（不下載）
+63,APPLE,CCC,08081000002,鮮蘋果,import,trade_member,false,false,,,approved,
+64,CHERRY,CCC,08092100008,酸櫻桃，鮮,import,excluded,false,false,,,approved,2026-12-15 使用者決定不下載；貿易改為 8 個號列
+65,CHERRY,CCC,08092900000,其他鮮櫻桃,import,trade_member,false,false,,,approved,
+66,CABBAGE,MOA_SEEDLING,KAKZOiDQJfKu,甘藍育苗場售出情形一覽表,domestic,seedling,false,false,,,approved,data.gov.tw 80593
+67,CHN_CABBAGE,MOA_SEEDLING,DuWpLuFvskjJ,結球白菜育苗場售出情形一覽表,domestic,seedling,false,false,,,approved,data.gov.tw 80106
+68,CAULIFLOWER,MOA_SEEDLING,i3P7o2A3u40H,花椰菜育苗場售出情形一覽表,domestic,seedling,false,false,,,approved,data.gov.tw 80108；白花椰菜
