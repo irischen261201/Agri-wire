@@ -44,6 +44,8 @@ GROUPS = {
           "weather_stations", "weather_station_products", "weather_daily"],
     "C": ["monthly_imports", "countries", "typhoon_events", "typhoon_warning_snapshots"],
 }
+# 由種子檔建立的主資料表（沒有 source_documents、不交隔離檔）
+MASTER_TABLES = {"products", "markets", "product_code_maps", "weather_stations", "weather_station_products"}
 META_TABLES = {"source_documents": "source_documents_*.csv", "etl_runs": "etl_runs_*.csv"}
 # 由 Transform 產生、一定要交隔離檔的表（沒有隔離資料也要交只有標題列的空檔）
 QUARANTINE_TABLES = ["market_prices", "market_closures", "seedling_reports", "weather_daily",
@@ -631,6 +633,10 @@ def main() -> int:
         else:
             loaded[name] = [{c: parse_value(schema[name]["cols"][c].typ, r.get(c, "") or "")[0]
                              for c in schema[name]["cols"]} for r in rows]
+    # 主資料 5 張表來自種子檔，沒有 source_documents：只驗主資料時不要求它
+    if "source_documents" in missing and not (set(wanted) - set(META_TABLES) - MASTER_TABLES):
+        missing.remove("source_documents")
+        rep.ok("source_documents", "只驗主資料，主資料沒有原始檔登記，略過")
     for name in missing:
         (rep.warn if name in {"weather_daily", "typhoon_events", "typhoon_warning_snapshots"} else rep.error)(
             name, "找不到檔案（還沒做或放錯資料夾）")
