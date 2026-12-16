@@ -1,2 +1,0 @@
-﻿run_id,source_key,step,started_at,ended_at,status,rows_in,rows_out,rows_quarantine,error_summary,operator
-20261215T210858-58e811,MASTER,build,2026-12-15T21:08:58+08:00,2026-12-15T21:08:58+08:00,SUCCESS,94,94,0,,SCE
