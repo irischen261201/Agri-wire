@@ -1,9 +1,7 @@
 r"""C 組：DS06 颱風警報快照 Transform。
 
-輸入：etl\data\meta\source_documents_DS06.csv 內歷來所有已登記快照
-輸出：
-  - etl\data\silver\typhoon_warning_snapshots.csv（依 schema.sql，16 欄，UTF-8 with BOM）
-  - etl\data\meta\etl_runs_DS06.csv（新增一列）
+輸入：etl\data\bronze\DS06\<YYYYmmddTHHMMSS>\*.json（全部已抓取快照）
+輸出：etl\data\silver\typhoon_warning_snapshots.csv（依 schema.sql，16 欄，UTF-8 with BOM）
 
 執行（在 repo 根目錄）：python etl\group_c\transform_ds06.py
 """
@@ -17,15 +15,12 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
+    BRONZE_DIR,
     DATA_DIR,
-    META_DIR,
     SILVER_DIR,
     TAIPEI_TZ,
-    append_etl_run,
-    get_operator,
-    new_run_id,
     now_iso,
-    read_csv_rows,
+    parse_folder_ts_iso,
     write_csv_rows,
 )
 
@@ -87,7 +82,6 @@ def _extract_typhoon_name(obj: Any) -> str:
         for key in ("cwa_typhoon_name", "typhoon_name"):
             if key in obj and _clean_str(obj[key]):
                 return _clean_str(obj[key])
-        # CAP parameter 常見結構：{"valueName": "cwa_typhoon_name", "value": "..."}
         vn = _clean_str(obj.get("valueName")).lower()
         if vn in ("cwa_typhoon_name", "typhoon_name") and _clean_str(obj.get("value")):
             return _clean_str(obj.get("value"))
@@ -149,109 +143,65 @@ def _find_bulletins(node: Any, out: list[dict[str, Any]]) -> None:
 
 
 def main() -> int:
-    run_id = new_run_id()
-    started_at = now_iso()
-    operator = get_operator()
     ingested_at = now_iso()
+    bronze_root = BRONZE_DIR / SOURCE_KEY
+    json_files = sorted(bronze_root.glob("*/*.json")) if bronze_root.exists() else []
 
     warnings: list[str] = []
     out_rows: list[dict[str, Any]] = []
-    docs_path = META_DIR / f"source_documents_{SOURCE_KEY}.csv"
 
-    try:
-        docs = read_csv_rows(docs_path)
-        for doc in docs:
-            doc_id = doc["source_document_id"]
-            rel_path = doc["file_path"]
-            snapshot_at = doc["retrieved_at"]
-            bronze_path = DATA_DIR / rel_path.replace("\\", "/")
+    for json_path in json_files:
+        folder_name = json_path.parent.name
+        try:
+            snapshot_at = parse_folder_ts_iso(folder_name)
+        except ValueError as exc:
+            warnings.append(f"{json_path.relative_to(DATA_DIR)}: {exc}")
+            continue
 
-            if not bronze_path.exists():
-                warnings.append(f"{doc_id}: 找不到原始檔 {rel_path}")
-                continue
+        try:
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            warnings.append(f"{json_path.relative_to(DATA_DIR)}: JSON 解析失敗（{exc}）")
+            continue
 
-            try:
-                payload = json.loads(bronze_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError) as exc:
-                warnings.append(f"{doc_id}: JSON 解析失敗（{exc}）")
-                continue
+        success = payload.get("success")
+        if str(success).lower() != "true":
+            warnings.append(f"{json_path.relative_to(DATA_DIR)}: success={success!r} 非 true，略過")
+            continue
 
-            success = payload.get("success")
-            if str(success).lower() != "true":
-                warnings.append(f"{doc_id}: success={success!r} 非 true，略過")
-                continue
+        records = payload.get("records")
+        bulletins: list[dict[str, Any]] = []
+        if records is not None:
+            _find_bulletins(records, bulletins)
 
-            records = payload.get("records")
-            bulletins: list[dict[str, Any]] = []
-            if records is not None:
-                _find_bulletins(records, bulletins)
+        for seq, info in enumerate(bulletins, start=1):
+            out_rows.append(
+                {
+                    "info_seq": seq,
+                    "snapshot_at": snapshot_at,
+                    "event": _clean_str(info.get("event")),
+                    "category": _clean_str(info.get("category")),
+                    "urgency": _clean_str(info.get("urgency")),
+                    "severity": _clean_str(info.get("severity")),
+                    "certainty": _clean_str(info.get("certainty")),
+                    "event_code": _extract_event_code(info.get("eventCode")),
+                    "effective": _normalize_timestamptz(info.get("effective")),
+                    "onset": _normalize_timestamptz(info.get("onset")),
+                    "expires": _normalize_timestamptz(info.get("expires")),
+                    "sender_name": _clean_str(info.get("senderName")),
+                    "headline": _clean_str(info.get("headline")),
+                    "typhoon_name": _extract_typhoon_name(info),
+                    "description_text": _extract_description_text(info.get("description")),
+                    "ingested_at": ingested_at,
+                }
+            )
 
-            for seq, info in enumerate(bulletins, start=1):
-                out_rows.append(
-                    {
-                        "info_seq": seq,
-                        "snapshot_at": snapshot_at,
-                        "event": _clean_str(info.get("event")),
-                        "category": _clean_str(info.get("category")),
-                        "urgency": _clean_str(info.get("urgency")),
-                        "severity": _clean_str(info.get("severity")),
-                        "certainty": _clean_str(info.get("certainty")),
-                        "event_code": _extract_event_code(info.get("eventCode")),
-                        "effective": _normalize_timestamptz(info.get("effective")),
-                        "onset": _normalize_timestamptz(info.get("onset")),
-                        "expires": _normalize_timestamptz(info.get("expires")),
-                        "sender_name": _clean_str(info.get("senderName")),
-                        "headline": _clean_str(info.get("headline")),
-                        "typhoon_name": _extract_typhoon_name(info),
-                        "description_text": _extract_description_text(info.get("description")),
-                        "ingested_at": ingested_at,
-                    }
-                )
-
-        out_path = SILVER_DIR / "typhoon_warning_snapshots.csv"
-        written = write_csv_rows(out_path, OUTPUT_FIELDS, out_rows)
-        status = "PARTIAL" if warnings else "SUCCESS"
-
-        append_etl_run(
-            SOURCE_KEY,
-            {
-                "run_id": run_id,
-                "source_key": SOURCE_KEY,
-                "step": "transform",
-                "started_at": started_at,
-                "ended_at": now_iso(),
-                "status": status,
-                "rows_in": len(docs),
-                "rows_out": written,
-                "rows_quarantine": 0,
-                "error_summary": "; ".join(warnings),
-                "operator": operator,
-            },
-        )
-        print(f"[DS06 Transform] 完成：讀取 {len(docs)} 份快照，輸出 {written} 筆公報至 {out_path.relative_to(DATA_DIR)}")
-        if warnings:
-            for w in warnings:
-                print(f"  WARN: {w}")
-        return 0
-
-    except Exception as exc:
-        append_etl_run(
-            SOURCE_KEY,
-            {
-                "run_id": run_id,
-                "source_key": SOURCE_KEY,
-                "step": "transform",
-                "started_at": started_at,
-                "ended_at": now_iso(),
-                "status": "FAILED",
-                "rows_in": 0,
-                "rows_out": 0,
-                "rows_quarantine": 0,
-                "error_summary": str(exc),
-                "operator": operator,
-            },
-        )
-        raise
+    out_path = SILVER_DIR / "typhoon_warning_snapshots.csv"
+    written = write_csv_rows(out_path, OUTPUT_FIELDS, out_rows)
+    print(f"[DS06 Transform] 完成：讀取 {len(json_files)} 份快照，輸出 {written} 筆公報至 {out_path.relative_to(DATA_DIR)}")
+    for w in warnings:
+        print(f"  WARN: {w}")
+    return 0
 
 
 if __name__ == "__main__":
