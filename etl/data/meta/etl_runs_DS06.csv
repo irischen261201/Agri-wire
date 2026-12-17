@@ -1,0 +1,4 @@
+﻿run_id,source_key,step,started_at,ended_at,status,rows_in,rows_out,rows_quarantine,error_summary,operator
+20261217T174045-a767f6,DS06,extract,2026-12-17T17:40:45+08:00,2026-12-17T17:40:45+08:00,SUCCESS,1,1,0,,SCE
+20261217T174045-b3d34b,DS06,transform,2026-12-17T17:40:45+08:00,2026-12-17T17:40:45+08:00,SUCCESS,1,1,0,,SCE
+20261217T174103-c76a5d,DS06,transform,2026-12-17T17:41:03+08:00,2026-12-17T17:41:03+08:00,SUCCESS,1,1,0,,SCE
