@@ -6,9 +6,6 @@
 *.key
 secrets/
 
-# ===== 人工下載暫存區：登記後原檔已複製進 bronze，不重複進 Git =====
-etl/data/inbox/
-
 # ===== Python =====
 __pycache__/
 *.py[cod]
