@@ -2,10 +2,7 @@ r"""C 組：DS06 颱風警報快照 Extract。
 
 端點：GET https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0034-001?format=JSON
 授權：從 etl\.env 讀取 CWA_API_KEY（備援 API_KEY），放於 HTTP Header Authorization。
-輸出：
-  - etl\data\bronze\DS06\<run_id>\W-C0034-001.json（原始位元組，不可覆寫）
-  - etl\data\meta\source_documents_DS06.csv（新增一列）
-  - etl\data\meta\etl_runs_DS06.csv（新增一列）
+輸出：etl\data\bronze\DS06\<YYYYmmddTHHMMSS>\W-C0034-001.json（原始位元組，不可覆寫）
 
 執行（在 repo 根目錄）：python etl\group_c\extract_ds06.py
 """
@@ -22,12 +19,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
     BRONZE_DIR,
     DATA_DIR,
-    append_etl_run,
-    append_source_document,
-    get_operator,
     load_env,
-    new_run_id,
-    now_iso,
+    now_folder_ts,
+    parse_folder_ts_iso,
     sha256_bytes,
 )
 
@@ -74,103 +68,29 @@ def fetch_snapshot(api_key: str) -> bytes:
 
 
 def main() -> int:
-    run_id = new_run_id()
-    started_at = now_iso()
-    operator = get_operator()
+    api_key = get_cwa_api_key()
+    raw_bytes = fetch_snapshot(api_key)
 
-    try:
-        api_key = get_cwa_api_key()
-        raw_bytes = fetch_snapshot(api_key)
+    if api_key.encode("utf-8") in raw_bytes:
+        raise RuntimeError("安全檢查失敗：原始回應內容疑似包含授權碼，已中止存檔。")
 
-        if api_key.encode("utf-8") in raw_bytes:
-            raise RuntimeError("安全檢查失敗：原始回應內容疑似包含授權碼，已中止存檔。")
+    ts_folder = now_folder_ts()
+    bronze_dir = BRONZE_DIR / SOURCE_KEY / ts_folder
+    bronze_path = bronze_dir / OUTPUT_FILENAME
+    if bronze_dir.exists() or bronze_path.exists():
+        raise FileExistsError(f"DQ-13 Bronze 資料夾已存在，不可覆寫：{bronze_dir}")
 
-        bronze_dir = BRONZE_DIR / SOURCE_KEY / run_id
-        bronze_path = bronze_dir / OUTPUT_FILENAME
-        if bronze_path.exists():
-            raise FileExistsError(f"DQ-13 Bronze 檔案已存在，不可覆寫：{bronze_path}")
+    bronze_dir.mkdir(parents=True, exist_ok=False)
+    bronze_path.write_bytes(raw_bytes)
 
-        bronze_dir.mkdir(parents=True, exist_ok=True)
-        bronze_path.write_bytes(raw_bytes)
+    snapshot_at = parse_folder_ts_iso(ts_folder)
+    content_hash = sha256_bytes(raw_bytes)
+    rel_path = bronze_path.relative_to(DATA_DIR)
 
-        retrieved_at = now_iso()
-        content_hash = sha256_bytes(raw_bytes)
-        rel_path = str(bronze_path.relative_to(DATA_DIR))
-        source_document_id = f"{SOURCE_KEY}-{run_id}-0001"
-
-        append_source_document(
-            SOURCE_KEY,
-            {
-                "source_document_id": source_document_id,
-                "source_key": SOURCE_KEY,
-                "run_id": run_id,
-                "url": ENDPOINT_URL,
-                "file_path": rel_path,
-                "content_hash": content_hash,
-                "bytes": len(raw_bytes),
-                "retrieved_at": retrieved_at,
-                "published_at": "",
-                "data_mode": "verified_live",
-            },
-        )
-        append_etl_run(
-            SOURCE_KEY,
-            {
-                "run_id": run_id,
-                "source_key": SOURCE_KEY,
-                "step": "extract",
-                "started_at": started_at,
-                "ended_at": now_iso(),
-                "status": "SUCCESS",
-                "rows_in": 1,
-                "rows_out": 1,
-                "rows_quarantine": 0,
-                "error_summary": "",
-                "operator": operator,
-            },
-        )
-        print(f"[DS06 Extract] 完成：{source_document_id}")
-        print(f"  檔案：{rel_path}（{len(raw_bytes)} bytes）")
-        print(f"  SHA-256：{content_hash}")
-        print(f"  snapshot_at：{retrieved_at}")
-        return 0
-
-    except PermissionError as exc:
-        append_etl_run(
-            SOURCE_KEY,
-            {
-                "run_id": run_id,
-                "source_key": SOURCE_KEY,
-                "step": "extract",
-                "started_at": started_at,
-                "ended_at": now_iso(),
-                "status": "BLOCKED",
-                "rows_in": 0,
-                "rows_out": 0,
-                "rows_quarantine": 0,
-                "error_summary": str(exc),
-                "operator": operator,
-            },
-        )
-        raise
-    except Exception as exc:
-        append_etl_run(
-            SOURCE_KEY,
-            {
-                "run_id": run_id,
-                "source_key": SOURCE_KEY,
-                "step": "extract",
-                "started_at": started_at,
-                "ended_at": now_iso(),
-                "status": "FAILED",
-                "rows_in": 0,
-                "rows_out": 0,
-                "rows_quarantine": 0,
-                "error_summary": str(exc),
-                "operator": operator,
-            },
-        )
-        raise
+    print(f"[DS06 Extract] 完成：{rel_path}（{len(raw_bytes)} bytes）")
+    print(f"  snapshot_at：{snapshot_at}")
+    print(f"  SHA-256：{content_hash}")
+    return 0
 
 
 if __name__ == "__main__":

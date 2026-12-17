@@ -1,11 +1,10 @@
-"""C 組共用工具：路徑、時間格式、Bronze 存證、source_documents 與 etl_runs 紀錄。"""
+"""C 組共用工具：路徑、時間格式、Bronze 存證（依 2026-12-17 修訂規格，無 meta/隔離檔）。"""
 from __future__ import annotations
 
 import csv
 import datetime as dt
 import hashlib
-import os
-import secrets
+import re
 from pathlib import Path
 from typing import Iterable
 
@@ -17,50 +16,10 @@ ENV_PATH = ETL_DIR / ".env"
 DATA_DIR = ETL_DIR / "data"
 INBOX_DIR = DATA_DIR / "inbox"
 BRONZE_DIR = DATA_DIR / "bronze"
-META_DIR = DATA_DIR / "meta"
 SILVER_DIR = DATA_DIR / "silver"
-QUARANTINE_DIR = DATA_DIR / "quarantine"
 SPEC_CONFIG_DIR = REPO / "spec" / "config"
 
 TAIPEI_TZ = dt.timezone(dt.timedelta(hours=8))
-
-SOURCE_DOCUMENTS_FIELDS = [
-    "source_document_id",
-    "source_key",
-    "run_id",
-    "url",
-    "file_path",
-    "content_hash",
-    "bytes",
-    "retrieved_at",
-    "published_at",
-    "data_mode",
-]
-
-ETL_RUNS_FIELDS = [
-    "run_id",
-    "source_key",
-    "step",
-    "started_at",
-    "ended_at",
-    "status",
-    "rows_in",
-    "rows_out",
-    "rows_quarantine",
-    "error_summary",
-    "operator",
-]
-
-QUARANTINE_FIELDS = [
-    "table_name",
-    "record_pk",
-    "reason",
-    "reason_detail",
-    "source_document_id",
-    "run_id",
-    "raw_json",
-    "quarantined_at",
-]
 
 
 def load_env() -> None:
@@ -77,14 +36,18 @@ def now_iso() -> str:
     return now_taipei().isoformat()
 
 
-def new_run_id() -> str:
-    ts = now_taipei().strftime("%Y%m%dT%H%M%S")
-    suffix = secrets.token_hex(3)
-    return f"{ts}-{suffix}"
+def now_folder_ts() -> str:
+    """回傳 bronze 用的抓取時間資料夾名稱：YYYYmmddTHHMMSS（臺北時間）。"""
+    return now_taipei().strftime("%Y%m%dT%H%M%S")
 
 
-def get_operator() -> str:
-    return os.environ.get("USERNAME") or os.environ.get("USER") or ""
+def parse_folder_ts_iso(folder_name: str) -> str:
+    """將 bronze 資料夾名 YYYYmmddTHHMMSS（或含後綴）轉為含 +08:00 的 ISO 時間。"""
+    m = re.match(r"^(\d{8}T\d{6})", folder_name)
+    if not m:
+        raise ValueError(f"無法從 bronze 資料夾名稱解析抓取時間：{folder_name!r}")
+    parsed = dt.datetime.strptime(m.group(1), "%Y%m%dT%H%M%S").replace(tzinfo=TAIPEI_TZ)
+    return parsed.isoformat()
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -110,22 +73,43 @@ def write_csv_rows(path: Path, fieldnames: list[str], rows: Iterable[dict]) -> i
     return count
 
 
-def append_csv_row(path: Path, fieldnames: list[str], row: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not path.exists() or path.stat().st_size == 0
-    encoding = "utf-8-sig" if write_header else "utf-8"
-    with path.open("a", encoding=encoding, newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        if write_header:
-            writer.writeheader()
-        writer.writerow(row)
+def copy_inbox_to_bronze(source_key: str, inbox_subdir: str, glob_pattern: str = "*.csv") -> list[Path]:
+    """將 inbox/<inbox_subdir>/ 的檔案原封不動複製到 bronze/<source_key>/<YYYYmmddTHHMMSS>/。
 
+    若 bronze 內已存在「檔名與 SHA-256 都相同」的檔案則跳過，確保可重跑且不覆寫舊檔（DQ-13）。
+    """
+    src_dir = INBOX_DIR / inbox_subdir
+    if not src_dir.exists():
+        return []
 
-def append_source_document(source_key: str, row: dict) -> None:
-    path = META_DIR / f"source_documents_{source_key}.csv"
-    append_csv_row(path, SOURCE_DOCUMENTS_FIELDS, row)
+    bronze_root = BRONZE_DIR / source_key
+    existing: set[tuple[str, str]] = set()
+    if bronze_root.exists():
+        for p in bronze_root.rglob(glob_pattern):
+            if p.is_file():
+                existing.add((p.name, sha256_bytes(p.read_bytes())))
 
+    to_copy: list[tuple[Path, bytes]] = []
+    for src in sorted(src_dir.glob(glob_pattern)):
+        if not src.is_file():
+            continue
+        raw = src.read_bytes()
+        if (src.name, sha256_bytes(raw)) in existing:
+            continue
+        to_copy.append((src, raw))
 
-def append_etl_run(source_key: str, row: dict) -> None:
-    path = META_DIR / f"etl_runs_{source_key}.csv"
-    append_csv_row(path, ETL_RUNS_FIELDS, row)
+    if not to_copy:
+        return []
+
+    ts_folder = now_folder_ts()
+    dst_dir = bronze_root / ts_folder
+    if dst_dir.exists():
+        raise FileExistsError(f"DQ-13 Bronze 資料夾已存在，不可覆寫：{dst_dir}")
+    dst_dir.mkdir(parents=True, exist_ok=False)
+
+    copied: list[Path] = []
+    for src, raw in to_copy:
+        dst = dst_dir / src.name
+        dst.write_bytes(raw)
+        copied.append(dst)
+    return copied

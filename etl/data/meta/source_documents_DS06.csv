@@ -1,2 +1,0 @@
-﻿source_document_id,source_key,run_id,url,file_path,content_hash,bytes,retrieved_at,published_at,data_mode
-DS06-20261217T174045-a767f6-0001,DS06,20261217T174045-a767f6,https://opendata.cwa.gov.tw/api/v1/rest/datastore/W-C0034-001?format=JSON,bronze\DS06\20261217T174045-a767f6\W-C0034-001.json,f98fcceef60d65e740fdbab54f2086e3703eccfddb24265d3ab7df192e0ecb9a,6717,2026-12-17T17:40:45+08:00,,verified_live
