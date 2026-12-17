@@ -5,37 +5,6 @@
 CREATE SCHEMA IF NOT EXISTS silver;
 SET search_path TO silver;
 
--- ---------- Bronze 紀錄 ----------
-CREATE TABLE IF NOT EXISTS source_documents (
-    source_document_id  VARCHAR(48)  PRIMARY KEY,      -- <來源>-<run_id>-<流水號>
-    source_key          VARCHAR(16)  NOT NULL,         -- DS01 / DS02 / DS05 / DS06 / DS07 / DS09 / GA30
-    run_id              VARCHAR(40)  NOT NULL,
-    url                 TEXT         NOT NULL,         -- 金鑰已遮成 ***
-    file_path           TEXT         NOT NULL,
-    content_hash        CHAR(64)     NOT NULL,
-    bytes               INTEGER      NOT NULL,
-    retrieved_at        TIMESTAMPTZ  NOT NULL,
-    published_at        TIMESTAMPTZ,                   -- 官方沒給就是 NULL（DQ-12）
-    data_mode           VARCHAR(20)  NOT NULL CHECK (data_mode IN
-                        ('verified_live','manual_verified','historical_replay','synthetic_demo'))
-                        -- SRS 02：API 抓的 verified_live，人工匯入的 manual_verified
-);
-
-CREATE TABLE IF NOT EXISTS etl_runs (
-    run_id           VARCHAR(40)  NOT NULL,
-    source_key       VARCHAR(16)  NOT NULL,
-    step             VARCHAR(16)  NOT NULL,            -- extract / transform / register / build
-    started_at       TIMESTAMPTZ  NOT NULL,
-    ended_at         TIMESTAMPTZ  NOT NULL,
-    status           VARCHAR(16)  NOT NULL CHECK (status IN ('SUCCESS','PARTIAL','FAILED','BLOCKED')),
-    rows_in          INTEGER      NOT NULL,
-    rows_out         INTEGER      NOT NULL,
-    rows_quarantine  INTEGER      NOT NULL,
-    error_summary    TEXT,
-    operator         VARCHAR(64),
-    PRIMARY KEY (run_id, source_key, step, started_at)
-);
-
 -- ---------- 主資料（B 組） ----------
 CREATE TABLE IF NOT EXISTS products (
     product_id  VARCHAR(32)  PRIMARY KEY,
@@ -86,7 +55,6 @@ CREATE TABLE IF NOT EXISTS market_prices (
     avg_price           NUMERIC(12,4)  NOT NULL CHECK (avg_price >= 0),
     volume_kg           NUMERIC(16,3)  NOT NULL CHECK (volume_kg >= 0),
     revision_no         SMALLINT       NOT NULL DEFAULT 1,
-    source_document_id  VARCHAR(48)    NOT NULL REFERENCES source_documents,
     ingested_at         TIMESTAMPTZ    NOT NULL,
     PRIMARY KEY (trade_date, market_code, crop_code, revision_no),
     CHECK (upper_price >= middle_price AND middle_price >= lower_price)
@@ -101,7 +69,6 @@ CREATE TABLE IF NOT EXISTS market_closures (
     market_code         VARCHAR(3)    NOT NULL REFERENCES markets(market_code),
     market_name         VARCHAR(16)   NOT NULL,
     source_market_name  VARCHAR(32)   NOT NULL,          -- 臺北市果菜批發市場（同時適用臺北一、臺北二）
-    source_document_id  VARCHAR(48)   NOT NULL REFERENCES source_documents(source_document_id),
     ingested_at         TIMESTAMPTZ   NOT NULL,
     PRIMARY KEY (closure_date, market_code)
 );
@@ -125,7 +92,6 @@ CREATE TABLE IF NOT EXISTS seedling_reports (
     warning_level         VARCHAR(8)     NOT NULL CHECK (warning_level IN ('green','yellow','red','purple')),
     dq_flag               VARCHAR(40),                                           -- DQ-07 percent_mismatch＝官方百分比有誤；儀表板仍顯示官方值，但要標示「官方資訊有誤」
     revision_no           SMALLINT       NOT NULL DEFAULT 1,
-    source_document_id    VARCHAR(48)    NOT NULL REFERENCES source_documents,
     ingested_at           TIMESTAMPTZ    NOT NULL,
     PRIMARY KEY (product_id, roc_year, report_month, season, revision_no)
 );
@@ -150,7 +116,6 @@ CREATE TABLE IF NOT EXISTS monthly_imports (
     value_twd_k_raw     NUMERIC(16,3)  NOT NULL,                            -- 原值，千元新臺幣
     revision_status     VARCHAR(16),                                        -- 匯出檔沒有，NULL
     revision_no         SMALLINT       NOT NULL DEFAULT 1,
-    source_document_id  VARCHAR(48)    NOT NULL REFERENCES source_documents,
     ingested_at         TIMESTAMPTZ    NOT NULL,
     PRIMARY KEY (trade_month, commodity_code, country_name_zh, revision_no)
 );
@@ -194,7 +159,6 @@ CREATE TABLE IF NOT EXISTS weather_daily (
     wind_speed_ms_code  VARCHAR(10),
     gust_ms_code        VARCHAR(10),
     precip_mm_code      VARCHAR(10),                         -- T＝微量雨（<0.5 mm）
-    source_document_id  VARCHAR(48)   NOT NULL REFERENCES source_documents,
     ingested_at         TIMESTAMPTZ   NOT NULL,
     PRIMARY KEY (station_id, obs_date),
     CHECK (temp_min_c IS NULL OR temp_max_c IS NULL OR temp_min_c <= temp_max_c)
@@ -222,14 +186,12 @@ CREATE TABLE IF NOT EXISTS typhoon_events (
     reviewed_by             VARCHAR(32),
     reviewed_at             DATE,
     note                    TEXT,
-    source_document_id      VARCHAR(48)   NOT NULL REFERENCES source_documents,
     ingested_at             TIMESTAMPTZ   NOT NULL,
     CHECK (in_event_analysis = (d0_date IS NOT NULL))
 );
 
 -- ---------- 颱風警報快照 DS06（C 組，只代表抓取當下） ----------
 CREATE TABLE IF NOT EXISTS typhoon_warning_snapshots (
-    source_document_id  VARCHAR(48)   NOT NULL REFERENCES source_documents,
     info_seq            SMALLINT      NOT NULL,
     snapshot_at         TIMESTAMPTZ   NOT NULL,              -- 抓取時間
     event               VARCHAR(32),
@@ -246,5 +208,5 @@ CREATE TABLE IF NOT EXISTS typhoon_warning_snapshots (
     typhoon_name        VARCHAR(32),
     description_text    TEXT,
     ingested_at         TIMESTAMPTZ   NOT NULL,
-    PRIMARY KEY (source_document_id, info_seq)
+    PRIMARY KEY (snapshot_at, info_seq)
 );

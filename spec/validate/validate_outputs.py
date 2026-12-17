@@ -1,14 +1,13 @@
 """Agri-Wire MVP ETL 驗收腳本（給負責人與組員用；只讀檔，不改任何東西）
 
-檢查組員產出的 data\\silver\\*.csv（以及 data\\meta\\ 的紀錄檔）是否符合規格：
+檢查組員產出的 data\\silver\\*.csv 是否符合規格：
   1. 欄位：和 schema.sql 的欄位集合完全一致（多一欄、少一欄都算錯）
   2. 型態：DATE、TIMESTAMPTZ、NUMERIC(p,s)、整數、BOOLEAN(true/false)、VARCHAR(n) 長度
   3. NOT NULL、CHECK（IN 清單、BETWEEN、>= 0、> 0）、主鍵不重複、外鍵存在
   4. 業務規則：2024-01-01 以後、代碼白名單＋有效期間、代表規格／國產合計旗標、
      供苗自算百分比與 dq_flag、氣象特殊符號、颱風只有海警不納入分析……
   5. 筆數與完整度（例如每個測站 2024-01 起每天一列）
-  5b. 隔離檔：有交 silver 的表一定要有 quarantine\\<表名>_quarantine.csv（可以只有標題列），
-      欄位固定 8 欄，每列追得回 source_documents 與 etl_runs
+  5b. 金鑰：etl\\data 底下（含 bronze 原始檔）不可出現未遮蔽的 api_key 值
   6. 可選：--reference 指向負責人用解答 zip 跑出的 silver 資料夾，逐表比對主鍵與數值
 
 用法（在 spec-pack 資料夾下）：
@@ -35,7 +34,7 @@ SPEC = HERE.parent
 MVP_START = dt.date(2024, 1, 1)
 MVP_END = dt.date(2026, 11, 30)      # 2026-12-16 決定：所有來源固定截止 2026-11-30
 CLOSURE_DAYS = 219                   # 2024-01-01～2026-11-30 的休市日（12/16 依 data.taipei 官方檔計算）
-TRACE_COLS = {"source_document_id", "ingested_at"}
+TRACE_COLS = {"ingested_at"}   # 2026-12-17 決定：取消 source_document_id、執行紀錄、隔離檔
 
 # 每組負責的表（--group 用）
 GROUPS = {
@@ -44,14 +43,6 @@ GROUPS = {
           "weather_stations", "weather_station_products", "weather_daily"],
     "C": ["monthly_imports", "countries", "typhoon_events", "typhoon_warning_snapshots"],
 }
-# 由種子檔建立的主資料表（沒有 source_documents、不交隔離檔）
-MASTER_TABLES = {"products", "markets", "product_code_maps", "weather_stations", "weather_station_products"}
-META_TABLES = {"source_documents": "source_documents_*.csv", "etl_runs": "etl_runs_*.csv"}
-# 由 Transform 產生、一定要交隔離檔的表（沒有隔離資料也要交只有標題列的空檔）
-QUARANTINE_TABLES = ["market_prices", "market_closures", "seedling_reports", "weather_daily",
-                     "monthly_imports", "typhoon_events"]
-QUARANTINE_FIELDS = ["table_name", "record_pk", "reason", "reason_detail", "source_document_id",
-                     "run_id", "raw_json", "quarantined_at"]
 
 
 # ---------------------------------------------------------------- schema.sql 解析
@@ -200,16 +191,6 @@ def read_csv(path: Path) -> tuple[list[str], list[dict]]:
 
 
 def load_table(data: Path, name: str) -> tuple[list[str], list[dict], str] | None:
-    if name in META_TABLES:
-        files = sorted((data / "meta").glob(META_TABLES[name]))
-        if not files:
-            return None
-        header, rows = None, []
-        for f in files:
-            h, rs = read_csv(f)
-            header = header or h
-            rows += rs
-        return header, rows, ", ".join(f.name for f in files)
     p = data / "silver" / f"{name}.csv"
     if not p.exists():
         return None
@@ -336,7 +317,7 @@ def check_codes(rep, name, typed, cm, system, code_col, date_col, flags=()):
             if col in r and r[col] != want:
                 wrong.append(f"第{r['_line']}列 {r[code_col]} {col}={r[col]} 應為 {want}")
     if bad:
-        rep.error(name, f"{len(bad)} 列的代碼不在白名單、未核准、已排除或不在有效期間（應進隔離區）", bad)
+        rep.error(name, f"{len(bad)} 列的代碼不在白名單、未核准、已排除或不在有效期間（應排除，不進 silver）", bad)
     if wrong:
         rep.error(name, f"{len(wrong)} 列的商品或旗標和代碼對照表不一致", wrong)
 
@@ -475,79 +456,19 @@ def business_rules(rep: Report, loaded: dict[str, list[dict]], cm, end_month: st
         pend = sum(1 for r in rows if r.get("review_status") != "APPROVED")
         if pend:
             rep.warn("typhoon_events", f"{pend} 筆尚未核准（儀表板只用 APPROVED）")
-    if "source_documents" in t:
-        rows = t["source_documents"]
-        leak = [r["source_document_id"] for r in rows if re.search(r"api_key=(?!\*\*\*)[^&]+", r.get("url") or "")]
-        if leak:
-            rep.error("source_documents", "url 欄有未遮蔽的金鑰！請立即刪除並重新產生金鑰", leak)
 
 
-def check_files_exist(rep, data: Path, loaded_meta):
-    if "source_documents" not in loaded_meta:
-        return
-    miss = [r["file_path"] for r in loaded_meta["source_documents"]
-            if not (data / r["file_path"].replace("\\", "/")).exists()]
-    if miss:
-        rep.warn("source_documents", f"{len(miss)} 個登記的原始檔找不到（合併 data 資料夾時漏了 bronze？）", miss)
-
-
-# ---------------------------------------------------------------- 隔離檔
-def check_quarantine(rep, data: Path, loaded, wanted):
-    """隔離檔：有交 silver 的表就一定要有隔離檔；欄位固定 8 欄；每列要追得回原始檔與執行紀錄。"""
-    docs = {r["source_document_id"] for r in loaded.get("source_documents", [])}
-    runs = defaultdict(list)            # 同一個 run_id 可能有 extract、transform 兩列
-    for r in loaded.get("etl_runs", []):
-        runs[r["run_id"]].append(r)
-    for name in QUARANTINE_TABLES:
-        if name not in wanted or name not in loaded:
-            continue
-        label = f"{name}_quarantine"
-        p = data / "quarantine" / f"{name}_quarantine.csv"
-        if not p.exists():
-            rep.error(label, "找不到隔離檔（沒有隔離資料也要交只有標題列的空檔）")
-            continue
-        header, rows = read_csv(p)
-        if header != QUARANTINE_FIELDS:
-            rep.error(label, f"欄位要剛好是 {QUARANTINE_FIELDS}（順序相同），現在是 {header}")
-            continue
-        bad = defaultdict(list)
-        per_run = Counter()
-        for i, r in enumerate(rows, start=2):
-            if r["table_name"] != name:
-                bad["table_name 要等於表名"].append(f"第{i}列 {r['table_name']!r}")
-            reasons = [x.strip() for x in (r["reason"] or "").split(";") if x.strip()]
-            if not reasons or not all(re.fullmatch(r"(DQ-\d{2}|SCHEMA) \S+", x) for x in reasons):
-                bad["reason 要是「規則代號 英文短代號」，多個用 ; 分隔"].append(f"第{i}列 {r['reason']!r}")
-            if not r["source_document_id"]:
-                bad["source_document_id 不可空白"].append(f"第{i}列")
-            elif docs and r["source_document_id"] not in docs:
-                bad["source_document_id 在 source_documents 找不到"].append(f"第{i}列 {r['source_document_id']}")
-            if not r["run_id"] or (runs and r["run_id"] not in runs):
-                bad["run_id 在 etl_runs 找不到"].append(f"第{i}列 {r['run_id']!r}")
-            if not r["raw_json"]:
-                bad["raw_json 不可空白（要保留原始內容）"].append(f"第{i}列")
-            else:
-                try:
-                    __import__("json").loads(r["raw_json"])
-                except ValueError:
-                    bad["raw_json 不是合法的 JSON"].append(f"第{i}列")
-            _, err = parse_value("TIMESTAMPTZ", r["quarantined_at"] or "")
-            if err or not r["quarantined_at"]:
-                bad["quarantined_at 要是含時區的時間"].append(f"第{i}列 {r['quarantined_at']!r}")
-            per_run[r["run_id"]] += 1
-        for why, where in bad.items():
-            rep.error(label, f"{why}：{len(where)} 列", where)
-        if any(not r["record_pk"] for r in rows):
-            rep.warn(label, f"record_pk 空白 {sum(not r['record_pk'] for r in rows)} 列（解析不到主鍵時可以空白，但請確認）")
-        if any(not r["reason_detail"] for r in rows):
-            rep.warn(label, f"reason_detail 空白 {sum(not r['reason_detail'] for r in rows)} 列（請寫中文說明，方便人工核對）")
-        for rid, n in per_run.items():
-            got = [r.get("rows_quarantine") for r in runs.get(rid, []) if r.get("rows_quarantine") is not None]
-            if got and n not in {int(x) for x in got}:
-                rep.warn(label, f"run_id {rid} 的 etl_runs.rows_quarantine＝{got}，隔離檔卻有 {n} 列")
-        if not bad:
-            stat = Counter(x.strip().split()[0] for r in rows for x in r["reason"].split(";") if x.strip())
-            rep.ok(label, f"{len(rows)} 列" + (f"（{dict(sorted(stat.items()))}）" if stat else "（沒有隔離資料，空檔 OK）"))
+def check_key_leak(rep, data: Path):
+    """etl\\data 底下所有檔（silver、bronze）不可出現未遮蔽的 api_key 值。"""
+    leak = []
+    for p in data.rglob("*"):
+        if p.is_file() and "inbox" not in p.parts and p.stat().st_size < 50_000_000:
+            if re.search(rb"api_key=(?!\*\*\*)[A-Za-z0-9]", p.read_bytes()):
+                leak.append(str(p.relative_to(data)))
+    if leak:
+        rep.error("金鑰", "檔案裡有未遮蔽的 api_key！請立即刪除並重新產生金鑰", leak)
+    else:
+        rep.ok("金鑰", "etl\\data 底下找不到未遮蔽的 api_key")
 
 
 # ---------------------------------------------------------------- 與解答比對
@@ -594,13 +515,13 @@ def compare(rep, name, spec, mine: list[dict], ref_path: Path):
     if diff:
         rep.error(name, f"有 {len(diff)} 個欄位值和解答不同", diff)
     if not (only_me or only_ref or diff):
-        rep.ok(name, f"和解答完全一致（{len(me)} 列，不比對 source_document_id/ingested_at）")
+        rep.ok(name, f"和解答完全一致（{len(me)} 列，不比對 ingested_at）")
 
 
 # ---------------------------------------------------------------- main
 def main() -> int:
     ap = argparse.ArgumentParser(description="Agri-Wire MVP ETL 驗收")
-    ap.add_argument("--data", required=True, help="組員的 etl\\data 資料夾（底下有 silver、meta）")
+    ap.add_argument("--data", required=True, help="組員的 etl\\data 資料夾（底下有 silver、bronze）")
     ap.add_argument("--schema", default=str(SPEC / "schema.sql"))
     ap.add_argument("--group", choices=list(GROUPS), help="只驗某一組的表")
     ap.add_argument("--tables", nargs="*", help="只驗這幾張表")
@@ -612,7 +533,6 @@ def main() -> int:
     data = Path(a.data)
     schema = parse_schema(Path(a.schema))
     wanted = a.tables or (GROUPS[a.group] if a.group else [n for g in GROUPS.values() for n in g])
-    wanted = list(dict.fromkeys(wanted + list(META_TABLES)))
     rep = Report()
     loaded, missing = {}, []
     # 外鍵要用的父表也一起讀（只讀不判分）
@@ -633,10 +553,6 @@ def main() -> int:
         else:
             loaded[name] = [{c: parse_value(schema[name]["cols"][c].typ, r.get(c, "") or "")[0]
                              for c in schema[name]["cols"]} for r in rows]
-    # 主資料 5 張表來自種子檔，沒有 source_documents：只驗主資料時不要求它
-    if "source_documents" in missing and not (set(wanted) - set(META_TABLES) - MASTER_TABLES):
-        missing.remove("source_documents")
-        rep.ok("source_documents", "只驗主資料，主資料沒有原始檔登記，略過")
     for name in missing:
         (rep.warn if name in {"weather_daily", "typhoon_events", "typhoon_warning_snapshots"} else rep.error)(
             name, "找不到檔案（還沒做或放錯資料夾）")
@@ -645,16 +561,14 @@ def main() -> int:
         if name in loaded:
             check_fk(rep, name, schema[name], loaded[name], loaded, schema)
     business_rules(rep, {k: v for k, v in loaded.items() if k in wanted or k in parents}, code_map(), a.end_month)
-    check_files_exist(rep, data, loaded)
-    print("\n== 隔離檔")
-    check_quarantine(rep, data, loaded, wanted)
+    check_key_leak(rep, data)
     if a.reference:
         print("\n== 與解答比對")
         for name in wanted:
             if name == "typhoon_warning_snapshots":
                 rep.ok(name, "快照只代表抓取當下，各人抓的時間不同，不和解答比對")
                 continue
-            if name in loaded and name not in META_TABLES:
+            if name in loaded:
                 compare(rep, name, schema[name], loaded[name], Path(a.reference) / f"{name}.csv")
     verdict = "不合格" if rep.errors else "合格"
     print(f"\n結果：{verdict}（ERROR {rep.errors}、WARN {rep.warns}）")

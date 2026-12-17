@@ -9,14 +9,13 @@
 agri-wire/
 ├─ README.md                 本檔：結構與繳交流程
 ├─ .gitignore                擋 .env、inbox、__pycache__
-├─ .gitattributes            資料檔不轉換換行，避免 bronze 雜湊對不上
+├─ .gitattributes            資料檔不轉換換行，bronze 原始檔保持原樣
 ├─ .github\pull_request_template.md   PR 要填的內容
 ├─ spec\                     規格包（負責人維護，組員只讀不改）
 │  ├─ 00_共用規格.md、A_行情與休市.md、B_主資料_供苗_氣象.md、C_貿易與颱風.md
 │  ├─ 交付清單.md            每組要交哪些檔、筆數、交件前自我檢查
-│  ├─ schema.sql             15 張清洗後資料表的唯一標準
+│  ├─ schema.sql             13 張清洗後資料表的唯一標準
 │  ├─ config\                代碼白名單、商品、市場、測站、颱風抄錄範本
-│  ├─ templates\quarantine\  6 個隔離檔範本
 │  └─ validate\validate_outputs.py   驗收腳本
 └─ etl\
    ├─ .env.example           只有變數名稱；複製成 .env 再填值，.env 不進 Git
@@ -25,14 +24,18 @@ agri-wire/
    ├─ group_b\               B 組程式（Iris）：主資料、DS02 供苗、DS07 歷史氣象
    ├─ group_c\               C 組程式（Peggy）：GA30 貿易、DS05 颱風、DS06 警報快照
    └─ data\
-      ├─ inbox\<來源>\       人工下載的檔先放這裡（不進 Git，登記後原檔已在 bronze）
-      ├─ bronze\<來源>\<run_id>\   原始檔，原封不動（進 Git）
-      ├─ meta\               source_documents_<來源>.csv、etl_runs_<來源>.csv
-      ├─ silver\             清洗後資料表，一張表一個檔
-      └─ quarantine\         隔離檔，6 個固定要交
+      ├─ inbox\<來源>\       人工下載的檔先放這裡（不進 Git；程式原封不動複製到 bronze）
+      ├─ bronze\<來源>\<抓取時間>\   原始檔，原封不動（進 Git）
+      └─ silver\             清洗後資料表，一張表一個檔（進 Git）
 ```
 
-三組的程式各放自己的 `group_x\`，產出的檔名用表名和來源代號區分，彼此不會重複，所以三組共用同一個 `etl\data\`。
+每組只交三樣：程式（`group_x\`）、silver、bronze（2026-12-17 決定取消執行紀錄與隔離檔）。
+- `<來源>`：DS01、DS02、DS05、DS06、DS07、DS09、GA30；`<抓取時間>`＝`YYYYmmddTHHMMSS`（臺北時間），每次執行開新資料夾，不覆寫。
+- 人工下載檔放 `inbox\ga30\`、`inbox\codis\`、`inbox\ds05\`，保持官方原檔名。
+- 沒通過檢查的資料直接排除、不進 silver；排除筆數與原因寫在自己那組 README 的「已知限制」。
+- 詳細說明見 `spec\00_共用規格.md` 第 2 節。
+
+三組的程式各放自己的 `group_x\`，產出的檔名用表名、bronze 用來源代號分資料夾，彼此不會重複，所以三組共用同一個 `etl\data\`。
 A、C 組驗收時會用到 B 組產出的主資料，所以 **B 組的主資料要最先合併**。
 
 ## 繳交流程
@@ -61,7 +64,7 @@ A、C 組驗收時會用到 B 組產出的主資料，所以 **B 組的主資料
 
 ## 規則
 
-- **金鑰**：`MOA_API_KEY`、`CWA_API_KEY`、`DATABASE_URL` 只放 `etl\.env`。不可寫進程式、原始檔、網址、執行紀錄、PR 或聊天。萬一推上去了，立刻告訴負責人換金鑰，刪檔不夠（Git 歷史還留著）。
+- **金鑰**：`MOA_API_KEY`、`CWA_API_KEY`、`DATABASE_URL` 只放 `etl\.env`。不可寫進程式、原始檔、網址、PR 或聊天。萬一推上去了，立刻告訴負責人換金鑰，刪檔不夠（Git 歷史還留著）。
 - **原始檔**：bronze 不可改名、不可用 Excel 開啟另存、不可覆寫。
 - **檔案大小**：GitHub 單檔超過 50 MB 會警告、超過 100 MB 會拒收。遇到時先問負責人，不要自己拆檔或改格式。
 - **規格沒寫到的地方不要自己猜**，在群組問負責人。
