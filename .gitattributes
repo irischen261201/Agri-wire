@@ -1,0 +1,6 @@
+# 資料檔一律原樣保存，不讓 Git 轉換換行或編碼。
+# 原因：bronze 原始檔的 SHA-256 記在 source_documents，
+# Windows 的 Git 若把 LF 轉成 CRLF，雜湊就對不上，資料無法追溯。
+etl/data/** -text
+spec/config/** -text
+spec/templates/** -text
