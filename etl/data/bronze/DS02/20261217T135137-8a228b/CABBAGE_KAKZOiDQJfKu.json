@@ -1,0 +1,1392 @@
+[
+  {
+    "year": 115,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "4936",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5821",
+    "persent_yoy_in_3yrs": "-15%"
+  },
+  {
+    "year": 115,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "5777",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6230",
+    "persent_yoy_in_3yrs": "-7%"
+  },
+  {
+    "year": 115,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "5967",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5819",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 115,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5977",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5601",
+    "persent_yoy_in_3yrs": "+7%"
+  },
+  {
+    "year": 115,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "4819",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "6007",
+    "persent_yoy_in_3yrs": "-20%"
+  },
+  {
+    "year": 115,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5238",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5786",
+    "persent_yoy_in_3yrs": "-9%"
+  },
+  {
+    "year": 115,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5904",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5348",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 115,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "5873",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5546",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 115,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "3553",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "5714",
+    "persent_yoy_in_3yrs": "-38%"
+  },
+  {
+    "year": 115,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "2557",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "5496",
+    "persent_yoy_in_3yrs": "-53%"
+  },
+  {
+    "year": 115,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "3006",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4460",
+    "persent_yoy_in_3yrs": "-33%"
+  },
+  {
+    "year": 115,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "3165",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3668",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 115,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "3860",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3727",
+    "persent_yoy_in_3yrs": "+4%"
+  },
+  {
+    "year": 115,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "2273",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4361",
+    "persent_yoy_in_3yrs": "-48%"
+  },
+  {
+    "year": 115,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "4918",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4656",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 115,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "4931",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4351",
+    "persent_yoy_in_3yrs": "+13%"
+  },
+  {
+    "year": 115,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "5874",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5245",
+    "persent_yoy_in_3yrs": "+12%"
+  },
+  {
+    "year": 115,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "4989",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5297",
+    "persent_yoy_in_3yrs": "-6%"
+  },
+  {
+    "year": 114,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "5331",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5190",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 114,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5189",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5443",
+    "persent_yoy_in_3yrs": "-5%"
+  },
+  {
+    "year": 114,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5946",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5605",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 114,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5967",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5544",
+    "persent_yoy_in_3yrs": "+8%"
+  },
+  {
+    "year": 114,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "5517",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6262",
+    "persent_yoy_in_3yrs": "-12%"
+  },
+  {
+    "year": 114,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "5059",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "6039",
+    "persent_yoy_in_3yrs": "-16%"
+  },
+  {
+    "year": 114,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5065",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5852",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 114,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "5306",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "6198",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 114,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5605",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5899",
+    "persent_yoy_in_3yrs": "-5%"
+  },
+  {
+    "year": 114,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5871",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5371",
+    "persent_yoy_in_3yrs": "+9%"
+  },
+  {
+    "year": 114,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "5863",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5560",
+    "persent_yoy_in_3yrs": "+5%"
+  },
+  {
+    "year": 114,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5874",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5663",
+    "persent_yoy_in_3yrs": "+4%"
+  },
+  {
+    "year": 114,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5852",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5336",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 114,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "3941",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4948",
+    "persent_yoy_in_3yrs": "-20%"
+  },
+  {
+    "year": 114,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "2057",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4346",
+    "persent_yoy_in_3yrs": "-53%"
+  },
+  {
+    "year": 114,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "4368",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4427",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 114,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "5127",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4386",
+    "persent_yoy_in_3yrs": "+17%"
+  },
+  {
+    "year": 114,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "3997",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4598",
+    "persent_yoy_in_3yrs": "-13%"
+  },
+  {
+    "year": 114,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "5613",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5124",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 114,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "5654",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5228",
+    "persent_yoy_in_3yrs": "+8%"
+  },
+  {
+    "year": 113,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "5035",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5201",
+    "persent_yoy_in_3yrs": "-3%"
+  },
+  {
+    "year": 113,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5740",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5252",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 113,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5892",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5380",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 113,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "5958",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6897",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 113,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "6485",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "5877",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 113,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5781",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5916",
+    "persent_yoy_in_3yrs": "+2%"
+  },
+  {
+    "year": 113,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "6792",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "5922",
+    "persent_yoy_in_3yrs": "+15%"
+  },
+  {
+    "year": 113,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5843",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5917",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 113,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "4182",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5386",
+    "persent_yoy_in_3yrs": "-19%"
+  },
+  {
+    "year": 113,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "4805",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5913",
+    "persent_yoy_in_3yrs": "-19%"
+  },
+  {
+    "year": 113,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5298",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5743",
+    "persent_yoy_in_3yrs": "-7%"
+  },
+  {
+    "year": 113,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5286",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5568",
+    "persent_yoy_in_3yrs": "-5%"
+  },
+  {
+    "year": 113,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "5053",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5044",
+    "persent_yoy_in_3yrs": "0"
+  },
+  {
+    "year": 113,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "5276",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3824",
+    "persent_yoy_in_3yrs": "+38%"
+  },
+  {
+    "year": 113,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "3045",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3830",
+    "persent_yoy_in_3yrs": "-20%"
+  },
+  {
+    "year": 113,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "4374",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4154",
+    "persent_yoy_in_3yrs": "+5%"
+  },
+  {
+    "year": 113,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "3408",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4801",
+    "persent_yoy_in_3yrs": "-29%"
+  },
+  {
+    "year": 113,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "4495",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5091",
+    "persent_yoy_in_3yrs": "-12%"
+  },
+  {
+    "year": 113,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "4458",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "6064",
+    "persent_yoy_in_3yrs": "-26%"
+  },
+  {
+    "year": 112,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "4860",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5573",
+    "persent_yoy_in_3yrs": "-13%"
+  },
+  {
+    "year": 112,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5095",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5543",
+    "persent_yoy_in_3yrs": "-8%"
+  },
+  {
+    "year": 112,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5411",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5492",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 112,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5868",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5458",
+    "persent_yoy_in_3yrs": "+8%"
+  },
+  {
+    "year": 112,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "7215",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "6832",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 112,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "5912",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6343",
+    "persent_yoy_in_3yrs": "-7%"
+  },
+  {
+    "year": 112,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5965",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5920",
+    "persent_yoy_in_3yrs": "+1%"
+  },
+  {
+    "year": 112,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "5923",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5860",
+    "persent_yoy_in_3yrs": "+1%"
+  },
+  {
+    "year": 112,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5910",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5735",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 112,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5985",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5835",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 112,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "5969",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6184",
+    "persent_yoy_in_3yrs": "-3%"
+  },
+  {
+    "year": 112,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5954",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5753",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 112,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5348",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5595",
+    "persent_yoy_in_3yrs": "-4%"
+  },
+  {
+    "year": 112,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "4385",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5312",
+    "persent_yoy_in_3yrs": "-17%"
+  },
+  {
+    "year": 112,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "3668",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4286",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 112,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "4178.34",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3649",
+    "persent_yoy_in_3yrs": "+15%"
+  },
+  {
+    "year": 112,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "4342.4",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4059",
+    "persent_yoy_in_3yrs": "+7%"
+  },
+  {
+    "year": 112,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "5432.5",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "4485",
+    "persent_yoy_in_3yrs": "+21%"
+  },
+  {
+    "year": 112,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "4560.3",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5357",
+    "persent_yoy_in_3yrs": "-15%"
+  },
+  {
+    "year": 112,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "5662.0",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6266",
+    "persent_yoy_in_3yrs": "-10%"
+  },
+  {
+    "year": 112,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "5807.1",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6257",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 111,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "5672.9",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5523",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 111,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5494.1",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5568",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 111,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5512.7",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5483",
+    "persent_yoy_in_3yrs": "+1%"
+  },
+  {
+    "year": 111,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5138.9",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5618",
+    "persent_yoy_in_3yrs": "-9%"
+  },
+  {
+    "year": 111,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "5613.2",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "7443",
+    "persent_yoy_in_3yrs": "-25%"
+  },
+  {
+    "year": 111,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "5718.1",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6656",
+    "persent_yoy_in_3yrs": "-14%"
+  },
+  {
+    "year": 111,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5808.5",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5977",
+    "persent_yoy_in_3yrs": "-3%"
+  },
+  {
+    "year": 111,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "5879.0",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5852",
+    "persent_yoy_in_3yrs": "+0%"
+  },
+  {
+    "year": 111,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5942.5",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5632",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 111,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5946.1",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5780",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 111,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "5906.4",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6323",
+    "persent_yoy_in_3yrs": "-7%"
+  },
+  {
+    "year": 111,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5721.3",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5770",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 111,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5373.2",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5706",
+    "persent_yoy_in_3yrs": "-6%"
+  },
+  {
+    "year": 111,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "5405.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5266",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 111,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "4093.3",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4383",
+    "persent_yoy_in_3yrs": "-7%"
+  },
+  {
+    "year": 111,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "3846.4",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3068",
+    "persent_yoy_in_3yrs": "+25%"
+  },
+  {
+    "year": 111,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "4564.4",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3827",
+    "persent_yoy_in_3yrs": "+19%"
+  },
+  {
+    "year": 111,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "4317.4",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3558",
+    "persent_yoy_in_3yrs": "+21%"
+  },
+  {
+    "year": 111,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "4738.5",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4555",
+    "persent_yoy_in_3yrs": "+4%"
+  },
+  {
+    "year": 111,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "5250.9",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5375",
+    "persent_yoy_in_3yrs": "-2%"
+  },
+  {
+    "year": 111,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "5444.7",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "4965",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 110,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "5070.2",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5330",
+    "persent_yoy_in_3yrs": "-5%"
+  },
+  {
+    "year": 110,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5165.9",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5667",
+    "persent_yoy_in_3yrs": "-9%"
+  },
+  {
+    "year": 110,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5216.5",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5212",
+    "persent_yoy_in_3yrs": "0%"
+  },
+  {
+    "year": 110,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5091.7",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5547",
+    "persent_yoy_in_3yrs": "-8%"
+  },
+  {
+    "year": 110,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "7863.3",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "6196",
+    "persent_yoy_in_3yrs": "+27%"
+  },
+  {
+    "year": 110,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "5999.8",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "6029",
+    "persent_yoy_in_3yrs": "0%"
+  },
+  {
+    "year": 110,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5974.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5881",
+    "persent_yoy_in_3yrs": "+2%"
+  },
+  {
+    "year": 110,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "5964.4",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5418",
+    "persent_yoy_in_3yrs": "+10%"
+  },
+  {
+    "year": 110,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5897.4",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5427",
+    "persent_yoy_in_3yrs": "+9%"
+  },
+  {
+    "year": 110,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5576.4",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5753",
+    "persent_yoy_in_3yrs": "-3%"
+  },
+  {
+    "year": 110,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "5862.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5922",
+    "persent_yoy_in_3yrs": "-1%"
+  },
+  {
+    "year": 110,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5554.9",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5809",
+    "persent_yoy_in_3yrs": "-4%"
+  },
+  {
+    "year": 110,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5947.2",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5230",
+    "persent_yoy_in_3yrs": "+14%"
+  },
+  {
+    "year": 110,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "5337.5",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4937",
+    "persent_yoy_in_3yrs": "+8%"
+  },
+  {
+    "year": 110,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "3711.2",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "4210",
+    "persent_yoy_in_3yrs": "-12%"
+  },
+  {
+    "year": 110,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "3451.5",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3175",
+    "persent_yoy_in_3yrs": "+9%"
+  },
+  {
+    "year": 110,
+    "month": 2,
+    "season": "中旬",
+    "harvesting": "4下旬",
+    "estimate_value": "3554.5",
+    "warning_light": "green",
+    "ave_value_yoy_in_3yrs": "3629",
+    "persent_yoy_in_3yrs": "-2%"
+  },
+  {
+    "year": 110,
+    "month": 2,
+    "season": "上旬",
+    "harvesting": "4中旬",
+    "estimate_value": "4652.0",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3463",
+    "persent_yoy_in_3yrs": "+34%"
+  },
+  {
+    "year": 110,
+    "month": 1,
+    "season": "下旬",
+    "harvesting": "4上旬",
+    "estimate_value": "5975.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "3427",
+    "persent_yoy_in_3yrs": "+74%"
+  },
+  {
+    "year": 110,
+    "month": 1,
+    "season": "中旬",
+    "harvesting": "3下旬",
+    "estimate_value": "7281.0",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "4113",
+    "persent_yoy_in_3yrs": "+77%"
+  },
+  {
+    "year": 110,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "7069.6",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "3705",
+    "persent_yoy_in_3yrs": "+91%"
+  },
+  {
+    "year": 109,
+    "month": 12,
+    "season": "下旬",
+    "harvesting": "3上旬",
+    "estimate_value": "5976.4",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "4687",
+    "persent_yoy_in_3yrs": "+28%"
+  },
+  {
+    "year": 109,
+    "month": 12,
+    "season": "中旬",
+    "harvesting": "2下旬",
+    "estimate_value": "5969.1",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5628",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 109,
+    "month": 12,
+    "season": "上旬",
+    "harvesting": "2中旬",
+    "estimate_value": "5749.8",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5039",
+    "persent_yoy_in_3yrs": "+14%"
+  },
+  {
+    "year": 109,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5983.0",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5309",
+    "persent_yoy_in_3yrs": "+13%"
+  },
+  {
+    "year": 109,
+    "month": 11,
+    "season": "中旬",
+    "harvesting": "1下旬",
+    "estimate_value": "7022.0",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "5519",
+    "persent_yoy_in_3yrs": "+27%"
+  },
+  {
+    "year": 109,
+    "month": 11,
+    "season": "上旬",
+    "harvesting": "1中旬",
+    "estimate_value": "7313.0",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "5722",
+    "persent_yoy_in_3yrs": "+28%"
+  },
+  {
+    "year": 109,
+    "month": 10,
+    "season": "下旬",
+    "harvesting": "1上旬",
+    "estimate_value": "5979.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5563",
+    "persent_yoy_in_3yrs": "+7%"
+  },
+  {
+    "year": 109,
+    "month": 10,
+    "season": "中旬",
+    "harvesting": "12下旬",
+    "estimate_value": "5739.5",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5181",
+    "persent_yoy_in_3yrs": "+11%"
+  },
+  {
+    "year": 109,
+    "month": 10,
+    "season": "上旬",
+    "harvesting": "12中旬",
+    "estimate_value": "5367.3",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5186",
+    "persent_yoy_in_3yrs": "+3%"
+  },
+  {
+    "year": 109,
+    "month": 9,
+    "season": "下旬",
+    "harvesting": "12上旬",
+    "estimate_value": "5984.3",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5406",
+    "persent_yoy_in_3yrs": "+11%"
+  },
+  {
+    "year": 109,
+    "month": 9,
+    "season": "中旬",
+    "harvesting": "11下旬",
+    "estimate_value": "6784.3",
+    "warning_light": "purple",
+    "ave_value_yoy_in_3yrs": "5802",
+    "persent_yoy_in_3yrs": "+17%"
+  },
+  {
+    "year": 109,
+    "month": 9,
+    "season": "上旬",
+    "harvesting": "11中旬",
+    "estimate_value": "5987.3",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5652",
+    "persent_yoy_in_3yrs": "+6%"
+  },
+  {
+    "year": 109,
+    "month": 8,
+    "season": "下旬",
+    "harvesting": "11上旬",
+    "estimate_value": "5429.6",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5441",
+    "persent_yoy_in_3yrs": "0%"
+  },
+  {
+    "year": 109,
+    "month": 8,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "5190.3",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5351",
+    "persent_yoy_in_3yrs": "-3%"
+  },
+  {
+    "year": 109,
+    "month": 8,
+    "season": "上旬",
+    "harvesting": "10中旬",
+    "estimate_value": "5054.6",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "4727",
+    "persent_yoy_in_3yrs": "+7%"
+  },
+  {
+    "year": 114,
+    "month": 2,
+    "season": "下旬",
+    "harvesting": "5上旬",
+    "estimate_value": "3958",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "3690",
+    "persent_yoy_in_3yrs": "+7%"
+  },
+  {
+    "year": 113,
+    "month": 11,
+    "season": "下旬",
+    "harvesting": "2上旬",
+    "estimate_value": "5505",
+    "warning_light": "red",
+    "ave_value_yoy_in_3yrs": "5440",
+    "persent_yoy_in_3yrs": "+2%"
+  },
+  {
+    "year": 113,
+    "month": 1,
+    "season": "上旬",
+    "harvesting": "3中旬",
+    "estimate_value": "4419",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "6107",
+    "persent_yoy_in_3yrs": "-28%"
+  },
+  {
+    "year": 109,
+    "month": 7,
+    "season": "中旬",
+    "harvesting": "10下旬",
+    "estimate_value": "5193.3",
+    "warning_light": "yellow",
+    "ave_value_yoy_in_3yrs": "5351",
+    "persent_yoy_in_3yrs": "-3%"
+  }
+]
