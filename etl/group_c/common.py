@@ -4,11 +4,15 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import os
 import re
 from pathlib import Path
 from typing import Iterable
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv as _dotenv_load
+except ImportError:
+    _dotenv_load = None
 
 REPO = Path(__file__).resolve().parents[2]
 ETL_DIR = REPO / "etl"
@@ -24,8 +28,18 @@ TAIPEI_TZ = dt.timezone(dt.timedelta(hours=8))
 
 def load_env() -> None:
     """載入 etl/.env（若存在），不覆蓋既有系統環境變數。"""
-    if ENV_PATH.exists():
-        load_dotenv(ENV_PATH, override=False)
+    if not ENV_PATH.exists():
+        return
+    if _dotenv_load is not None:
+        _dotenv_load(ENV_PATH, override=False)
+        return
+    # 備援：環境未安裝 python-dotenv 時自行解析 KEY=VALUE
+    for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or "=" not in s:
+            continue
+        k, v = s.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
 def now_taipei() -> dt.datetime:
