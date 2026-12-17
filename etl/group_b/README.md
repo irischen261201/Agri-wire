@@ -1,13 +1,24 @@
 # B 組（Iris）：主資料、DS02 供苗、DS07 歷史氣象
 
-這個資料夾放 B 組自己寫的 ETL 程式。內部怎麼分檔由 B 組決定，但這份 README 一定要寫清楚：
+## 1. 執行順序（在 repo 根目錄執行）
 
-1. **執行順序**：從抓資料到產出 silver、隔離檔、執行紀錄，每一步的指令（在 repo 根目錄執行）。
-2. **需要的人工檔**：哪些檔要先放進 `etl\data\inbox\<來源>\`。
-3. **用到的環境變數**：只寫變數名稱（例如 `MOA_API_KEY`），不可寫值。
-4. **已知限制**：例如還缺哪些月份、哪些 WARN 是正常的。
+| 步驟 | 指令 | 產出 |
+|---|---|---|
+| 1. 主資料 | `python etl\group_b\build_master.py` | `etl\data\silver\` 的 products、markets、product_code_maps、weather_stations、weather_station_products；`etl\data\meta\etl_runs_MASTER.csv` |
+| 2. 驗收主資料 | `python spec\validate\validate_outputs.py --data etl\data --tables products markets product_code_maps weather_stations weather_station_products` | ERROR 要是 0 |
 
-規則：
-- 程式只能讀 `spec\config\` 和 `spec\schema.sql`，不可修改；有問題在群組問負責人。
-- 輸出一律寫到 `etl\data\`（結構見 `spec\00_共用規格.md` 第 2 節）。
-- 金鑰只從 `etl\.env` 讀，不可寫進程式、原始檔、網址或執行紀錄。
+供苗（DS02）與氣象（DS07）的程式 12/19 再補上。
+
+## 2. 需要的人工檔
+
+主資料不需要（只讀 `spec\config\` 的種子檔）。
+
+## 3. 用到的環境變數
+
+主資料不需要任何金鑰。
+
+## 4. 已知限制
+
+- 主資料來自已核准的種子檔，任何檢查失敗就整批停下並指出第幾列，不產生隔離檔，也沒有 source_documents。
+- 預期筆數：products 7、markets 2、product_code_maps 68、weather_stations 7、weather_station_products 10。
+- 每次執行會在 `etl_runs_MASTER.csv` 往後加一列。
