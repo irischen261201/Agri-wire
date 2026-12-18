@@ -17,6 +17,11 @@ TZ_TAIPEI = timezone(timedelta(hours=8))
 START_DATE = date(2024, 1, 1)   # 113.01.01
 END_DATE = date(2026, 11, 30)   # 115.11.30
 
+# 輸出根目錄設定（預設為 etl/data/bronze/DS01）：
+# - 若填相對路徑（例如 Path("custom_out/DS01")），會相對於 etl/ 目錄解析
+# - 若填絕對路徑（例如 Path("/tmp/agri_out/DS01") 或 Path("D:/data/DS01")），會直接使用該路徑
+OUTPUT_BASE_DIR: Optional[Path] = None
+
 TARGET_MARKETS = {"台北一", "台北二"}
 
 PRODUCT_MAP: Dict[str, str] = {
@@ -145,6 +150,17 @@ def get_series_role(crop_code: str) -> str:
     return "domestic_member"
 
 
+def resolve_output_base_dir(script_file: Path, custom_base_dir: Optional[Path]) -> Path:
+    """解析輸出根目錄；若未指定則預設為 etl/data/bronze/DS01。"""
+    # etl_ds01.py 位於 etl/group_a/，parents[1] 即為 etl/
+    etl_dir = script_file.resolve().parents[1]
+    if custom_base_dir is None:
+        return etl_dir / "data" / "bronze" / "DS01"
+    if custom_base_dir.is_absolute():
+        return custom_base_dir
+    return etl_dir / custom_base_dir
+
+
 # =========================
 # 3. 抓取與轉換主流程
 # =========================
@@ -267,9 +283,7 @@ def main():
         key=lambda r: (r["trade_date"], r["market_code"], r["crop_code"], r["tc_type"]),
     )
 
-# 定位到 etl 資料夾（etl_ds01.py 在 etl/group_a/ 底下，parents[1] 就是 etl/）
-    etl_dir = Path(__file__).resolve().parents[1]
-    base_dir = etl_dir / "data" / "bronze" / "DS01"
+    base_dir = resolve_output_base_dir(Path(__file__), OUTPUT_BASE_DIR)
     base_dir.mkdir(parents=True, exist_ok=True)
     tmp_csv = base_dir / ".market_prices.tmp.csv"
 
@@ -278,7 +292,7 @@ def main():
         writer.writeheader()
         writer.writerows(cleaned_rows)
 
-    # 依 CSV 建檔完成時間建立最終路徑：etl/data/bronze/DS01/YYYYmmddTHHMMSS/market_prices.csv
+    # 依 CSV 建檔完成時間建立最終路徑：<OUTPUT_BASE_DIR>/YYYYmmddTHHMMSS/market_prices.csv
     completed_ts = datetime.now(TZ_TAIPEI).strftime("%Y%m%dT%H%M%S")
     final_dir = base_dir / completed_ts
     final_dir.mkdir(parents=True, exist_ok=True)
