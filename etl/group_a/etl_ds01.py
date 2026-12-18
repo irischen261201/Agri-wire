@@ -267,8 +267,9 @@ def main():
         key=lambda r: (r["trade_date"], r["market_code"], r["crop_code"], r["tc_type"]),
     )
 
-    # 先寫入暫存檔，建檔完成後再以完成時間命名資料夾
-    base_dir = Path("etl") / "data" / "bronze" / "DS01"
+# 定位到 etl 資料夾（etl_ds01.py 在 etl/group_a/ 底下，parents[1] 就是 etl/）
+    etl_dir = Path(__file__).resolve().parents[1]
+    base_dir = etl_dir / "data" / "bronze" / "DS01"
     base_dir.mkdir(parents=True, exist_ok=True)
     tmp_csv = base_dir / ".market_prices.tmp.csv"
 
@@ -277,7 +278,7 @@ def main():
         writer.writeheader()
         writer.writerows(cleaned_rows)
 
-    # 依 CSV 建檔完成時間建立最終路徑
+    # 依 CSV 建檔完成時間建立最終路徑：etl/data/bronze/DS01/YYYYmmddTHHMMSS/market_prices.csv
     completed_ts = datetime.now(TZ_TAIPEI).strftime("%Y%m%dT%H%M%S")
     final_dir = base_dir / completed_ts
     final_dir.mkdir(parents=True, exist_ok=True)
