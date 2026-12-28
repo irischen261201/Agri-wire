@@ -3,6 +3,15 @@
 把農業部、北農、關務署、氣象署的官方資料，整理成儀表板可以直接用的清洗後資料表。
 資料期間三組一律 **2024-01-01～2026-11-30**（月資料到 2026-11；DS06 警報快照除外）。
 
+## 相關 repo
+
+| repo | 放什麼 |
+|---|---|
+| Agri-wire（這裡） | ETL 程式、資料規格、官方原始資料與清洗後資料表 |
+| [Agri-wire-front](https://github.com/irischen261201/Agri-wire-front) | 網站、手機 App、API 與推播程式，讀取這裡的資料 |
+
+線上網站：<https://irischen261201.github.io/Agri-wire-front/>
+
 ## 資料夾結構
 
 ```
